@@ -1,0 +1,36 @@
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+
+# Build folders
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet packages
+packages/
+*.nupkg
+
+# Logs
+*.log
+
+# Database files
+*.mdf
+*.ldf
+
+# Secrets
+.env
+.env.*
+secrets.json
+
+# Publish output
+publish/
+artifacts/
+
+# Test results
+TestResults/
