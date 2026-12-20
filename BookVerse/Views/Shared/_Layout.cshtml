@@ -1,0 +1,760 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BookVerse</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #142D4E;
+            --dark: #0C2039;
+            --gold: #C69B55;
+            --cream: #F8F6F0;
+            --text: #26364A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: white;
+        }
+
+        .top-strip {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 12px;
+            letter-spacing: 1.2px;
+        }
+
+        .main-navbar {
+            background: white;
+            padding: 17px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--navy);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-name span,
+        .footer-brand span {
+            color: var(--gold);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--navy) !important;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 0 5px;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        .navbar-toggler {
+            border: 1px solid #ddd;
+            padding: 7px 10px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            background: var(--cream);
+            border: 1px solid #eee;
+            border-radius: 25px;
+            padding: 10px 15px;
+            width: 165px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-box:focus {
+            border-color: var(--gold);
+        }
+
+        .search-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 9px 13px;
+            margin-left: 5px;
+            transition: .3s;
+        }
+
+        .search-btn:hover {
+            background: var(--gold);
+        }
+
+        .suggestions-box {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            width: 280px;
+            max-width: 85vw;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            border: 1px solid #eee;
+            z-index: 2000;
+            overflow: hidden;
+        }
+
+        .suggestions-box.show {
+            display: block;
+        }
+
+        .suggestion-item {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--navy);
+            border-bottom: 1px solid #f1f1f1;
+            transition: .2s;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: var(--cream);
+            color: var(--navy);
+        }
+
+        .suggestion-title {
+            font-weight: 700;
+            font-size: 13px;
+            display: block;
+        }
+
+        .suggestion-author {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .suggestion-message {
+            padding: 13px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-action {
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .nav-action:hover {
+            color: var(--gold);
+        }
+
+        .account-dropdown {
+            background: var(--navy);
+            color: white !important;
+            border-radius: 25px;
+            padding: 10px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .account-dropdown:hover,
+        .account-dropdown:focus {
+            background: var(--gold);
+            color: white !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            padding: 10px;
+            min-width: 180px;
+        }
+
+        .dropdown-item {
+            border-radius: 7px;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .dropdown-item:hover {
+            background: var(--cream);
+            color: var(--navy);
+        }
+
+        .dropdown-item form {
+            margin: 0;
+        }
+
+        .admin-btn {
+            background: var(--gold);
+            color: white !important;
+            border-radius: 20px;
+            padding: 9px 13px !important;
+        }
+
+        .admin-btn:hover {
+            background: var(--navy);
+        }
+
+        .site-main {
+            min-height: 65vh;
+        }
+
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 55px 0 20px;
+            margin-top: 55px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            color: #c5cfdb;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 330px;
+        }
+
+        .footer-heading {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            display: block;
+            color: #c5cfdb;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .footer-link:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #33465D;
+            margin-top: 35px;
+            padding-top: 22px;
+            color: #b9c4d1;
+            font-size: 13px;
+        }
+
+        @@media (max-width: 1199px) {
+            .search-box {
+                width: 135px;
+            }
+
+            .navbar-nav .nav-link {
+                margin: 0 2px;
+                font-size: 13px;
+            }
+
+            .navbar-actions {
+                gap: 10px;
+            }
+        }
+
+        @@media (max-width: 991px) {
+            .main-navbar {
+                padding: 13px 0;
+            }
+
+            .navbar-collapse {
+                padding-top: 15px;
+            }
+
+            .navbar-nav {
+                padding: 10px 0;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 10px 5px;
+            }
+
+            .navbar-actions {
+                flex-wrap: wrap;
+                padding: 12px 5px;
+                gap: 15px;
+            }
+
+            .search-wrapper,
+            .search-form {
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .top-strip {
+                font-size: 10px;
+                letter-spacing: .5px;
+            }
+
+            .brand-name {
+                font-size: 25px;
+            }
+
+            .navbar-actions {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-strip">
+        DISCOVER YOUR NEXT FAVORITE BOOK | WELCOME TO BOOKVERSE
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="container">
+
+                <a class="brand-name"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Book<span>Verse.</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavigation">
+
+                    <ul class="navbar-nav mx-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Books"
+                               asp-action="Index">Books</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Categories"
+                               asp-action="Index">Categories</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">About</a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true &&
+                             User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link admin-btn"
+                                   asp-controller="Admin"
+                                   asp-action="Index">
+                                    Admin Dashboard
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <div class="navbar-actions">
+
+                        <div class="search-wrapper">
+
+                            <form asp-controller="Books"
+                                  asp-action="Index"
+                                  method="get"
+                                  class="search-form"
+                                  autocomplete="off">
+
+                                <input type="search"
+                                       id="navbarSearch"
+                                       name="searchString"
+                                       class="search-box"
+                                       value="@Context.Request.Query["searchString"]"
+                                       placeholder="Search books..."
+                                       aria-label="Search books" />
+
+                                <button type="submit"
+                                        class="search-btn"
+                                        title="Search Books">
+                                    🔍
+                                </button>
+
+                            </form>
+
+                            <div id="searchSuggestions"
+                                 class="suggestions-box">
+                            </div>
+
+                        </div>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="nav-action"
+                               asp-controller="Cart"
+                               asp-action="Index">
+                                🛒 Cart
+                            </a>
+
+                            <a class="nav-action"
+                               asp-controller="Orders"
+                               asp-action="Index">
+                                📦 Orders
+                            </a>
+
+                            <div class="dropdown">
+
+                                <button class="account-dropdown dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    Account
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+
+                                    <li>
+                                        <span class="dropdown-item-text">
+                                            Hello, @User.Identity.Name
+                                        </span>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider"></li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Cart"
+                                           asp-action="Index">
+                                            🛒 My Cart
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Orders"
+                                           asp-action="Index">
+                                            📦 My Orders
+                                        </a>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider"></li>
+
+                                    <li>
+                                        <form asp-area="Identity"
+                                              asp-page="/Account/Logout"
+                                              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="dropdown-item">
+                                                Logout
+                                            </button>
+
+                                        </form>
+                                    </li>
+
+                                </ul>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="dropdown">
+
+                                <button class="account-dropdown dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    Account
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area="Identity"
+                                           asp-page="/Account/Login">
+                                            Login
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area="Identity"
+                                           asp-page="/Account/Register">
+                                            Register
+                                        </a>
+                                    </li>
+
+                                </ul>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        Book<span>Verse.</span>
+                    </div>
+
+                    <p class="footer-text mt-3">
+                        Explore wonderful stories, discover new knowledge
+                        and find your next favorite book with BookVerse.
+                        Your journey into the world of books starts here.
+                    </p>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Explore</h5>
+
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="Index">Home</a>
+
+                    <a class="footer-link"
+                       asp-controller="Books"
+                       asp-action="Index">Our Books</a>
+
+                    <a class="footer-link"
+                       asp-controller="Categories"
+                       asp-action="Index">Categories</a>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-heading">My Account</h5>
+
+                    <a class="footer-link"
+                       asp-area="Identity"
+                       asp-page="/Account/Login">Login</a>
+
+                    <a class="footer-link"
+                       asp-area="Identity"
+                       asp-page="/Account/Register">Register</a>
+
+                    <a class="footer-link"
+                       asp-controller="Orders"
+                       asp-action="Index">My Orders</a>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-heading">Information</h5>
+
+                    <a class="footer-link"
+                       asp-controller="Home"
+                       asp-action="Privacy">Privacy Policy</a>
+
+                    <a class="footer-link"
+                       href="mailto:info@bookverse.com">Contact Us</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom text-center">
+                © @DateTime.Now.Year BookVerse. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput = document.getElementById("navbarSearch");
+            const suggestionsBox = document.getElementById("searchSuggestions");
+
+            let searchTimer;
+
+            if (!searchInput || !suggestionsBox) {
+                return;
+            }
+
+            const suggestionUrl = '@Url.Action("SearchSuggestions", "Books")';
+            const detailsUrl = '@Url.Action("Details", "Books")';
+
+            searchInput.addEventListener("input", function () {
+
+                clearTimeout(searchTimer);
+
+                const term = searchInput.value.trim();
+
+                if (term.length < 2) {
+                    suggestionsBox.classList.remove("show");
+                    suggestionsBox.innerHTML = "";
+                    return;
+                }
+
+                searchTimer = setTimeout(async function () {
+
+                    suggestionsBox.innerHTML =
+                        '<div class="suggestion-message">Searching books...</div>';
+
+                    suggestionsBox.classList.add("show");
+
+                    try {
+
+                        const response = await fetch(
+                            suggestionUrl + "?term=" + encodeURIComponent(term)
+                        );
+
+                        if (!response.ok) {
+                            throw new Error("Search request failed.");
+                        }
+
+                        const books = await response.json();
+
+                        suggestionsBox.innerHTML = "";
+
+                        if (books.length === 0) {
+                            suggestionsBox.innerHTML =
+                                '<div class="suggestion-message">No matching books found.</div>';
+                            return;
+                        }
+
+                        books.forEach(function (book) {
+
+                            const link = document.createElement("a");
+
+                            link.className = "suggestion-item";
+                            link.href = detailsUrl + "?id=" + encodeURIComponent(book.id);
+
+                            const title = document.createElement("span");
+                            title.className = "suggestion-title";
+                            title.textContent = book.title;
+
+                            const author = document.createElement("span");
+                            author.className = "suggestion-author";
+                            author.textContent = "By " + book.author;
+
+                            link.appendChild(title);
+                            link.appendChild(author);
+
+                            suggestionsBox.appendChild(link);
+                        });
+
+                    }
+                    catch (error) {
+
+                        suggestionsBox.innerHTML =
+                            '<div class="suggestion-message">Unable to load suggestions.</div>';
+
+                    }
+
+                }, 250);
+
+            });
+
+            document.addEventListener("click", function (event) {
+
+                if (!event.target.closest(".search-wrapper")) {
+                    suggestionsBox.classList.remove("show");
+                }
+
+            });
+
+            searchInput.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    suggestionsBox.classList.remove("show");
+                }
+
+            });
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

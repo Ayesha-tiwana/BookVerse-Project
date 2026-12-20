@@ -1,0 +1,299 @@
+﻿
+@model BookVerse.Models.Order
+
+@{
+    ViewData["Title"] = "Checkout";
+
+    var cartItems = ViewBag.CartItems as List<BookVerse.Models.CartItem>
+                    ?? new List<BookVerse.Models.CartItem>();
+
+    decimal total = ViewBag.TotalAmount ?? 0m;
+}
+
+<style>
+    .checkout-page {
+        background: #F8F7F3;
+        min-height: 85vh;
+        padding: 55px 0;
+    }
+
+    .checkout-heading {
+        color: #142D4E;
+        font-family: Georgia, serif;
+        font-weight: bold;
+        font-size: 36px;
+    }
+
+    .checkout-subtitle {
+        color: #888;
+    }
+
+    .checkout-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 25px rgba(0,0,0,.05);
+        margin-bottom: 22px;
+    }
+
+    .card-heading {
+        color: #142D4E;
+        font-family: Georgia, serif;
+        font-size: 23px;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        color: #142D4E;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 1px solid #e5e1d9;
+        border-radius: 7px;
+        padding: 12px;
+    }
+
+    .form-control:focus {
+        border-color: #B9955D;
+        box-shadow: 0 0 0 3px rgba(185,149,93,.12);
+    }
+
+    .order-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #eee;
+        color: #555;
+    }
+
+    .order-total {
+        color: #142D4E;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .cod-box {
+        background: #F7F4ED;
+        border: 1px solid #e8dfcf;
+        padding: 17px;
+        border-radius: 9px;
+        color: #142D4E;
+    }
+
+    .place-order-btn {
+        background: #142D4E;
+        color: white;
+        border: none;
+        padding: 15px;
+        width: 100%;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 16px;
+        margin-top: 20px;
+        transition: .3s;
+    }
+
+    .place-order-btn:hover {
+        background: #B9955D;
+    }
+
+    @@media(max-width:768px) {
+        .checkout-heading {
+            font-size: 29px;
+        }
+
+        .checkout-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<section class="checkout-page">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h1 class="checkout-heading">Complete Your Order</h1>
+            <p class="checkout-subtitle">
+                Just a few details and your books will be on their way.
+            </p>
+        </div>
+
+        <form asp-controller="Checkout"
+              asp-action="Index"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="row g-4">
+
+                <!-- CUSTOMER DETAILS -->
+                <div class="col-lg-7">
+
+                    <div class="checkout-card">
+
+                        <h3 class="card-heading">
+                            Delivery Information
+                        </h3>
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CustomerName"
+                                   class="form-label">
+                                Full Name
+                            </label>
+
+                            <input asp-for="CustomerName"
+                                   class="form-control"
+                                   placeholder="Enter your full name" />
+
+                            <span asp-validation-for="CustomerName"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber"
+                                   class="form-label">
+                                Phone Number
+                            </label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control"
+                                   type="tel"
+                                   placeholder="03XXXXXXXXX" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DeliveryAddress"
+                                   class="form-label">
+                                Complete Delivery Address
+                            </label>
+
+                            <textarea asp-for="DeliveryAddress"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="House number, street, city and area"></textarea>
+
+                            <span asp-validation-for="DeliveryAddress"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- PAYMENT METHOD -->
+                    <div class="checkout-card">
+
+                        <h3 class="card-heading">
+                            Payment Method
+                        </h3>
+
+                        <div class="cod-box">
+
+                            <div class="form-check">
+
+                                <input class="form-check-input"
+                                       type="radio"
+                                       checked
+                                       disabled />
+
+                                <label class="form-check-label fw-bold">
+                                    Cash on Delivery (COD)
+                                </label>
+
+                            </div>
+
+                            <p class="small mt-2 mb-0">
+                                Pay in cash when your books are delivered
+                                to your doorstep.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <div class="col-lg-5">
+
+                    <div class="checkout-card">
+
+                        <h3 class="card-heading">
+                            Your Order Summary
+                        </h3>
+
+                        @foreach (var item in cartItems)
+                        {
+                            <div class="order-row">
+
+                                <div>
+                                    <strong>
+                                        @item.Book?.Title
+                                    </strong>
+
+                                    <div class="small text-muted">
+                                        Quantity: @item.Quantity
+                                    </div>
+                                </div>
+
+                                <strong>
+                                    Rs. @(((item.Book?.Price ?? 0) * item.Quantity).ToString("N2"))
+                                </strong>
+
+                            </div>
+                        }
+
+                        <div class="order-row mt-3">
+                            <span>Total Items</span>
+                            <strong>
+                                @cartItems.Sum(x => x.Quantity)
+                            </strong>
+                        </div>
+
+                        <div class="mt-4">
+                            <p class="text-muted mb-1">
+                                Total Amount
+                            </p>
+
+                            <div class="order-total">
+                                Rs. @total.ToString("N2")
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                class="place-order-btn">
+                            Confirm & Place Order →
+                        </button>
+
+                        <p class="text-center text-muted small mt-3 mb-0">
+                            Payment will be collected on delivery.
+                        </p>
+
+                    </div>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="text-decoration-none"
+                       style="color:#142D4E;">
+                        ← Return to Shopping Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</section>

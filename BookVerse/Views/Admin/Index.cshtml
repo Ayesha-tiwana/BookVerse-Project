@@ -1,0 +1,233 @@
+﻿
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .admin-page {
+        background: #f4f6fa;
+        min-height: 85vh;
+        padding: 45px 0;
+    }
+
+    .admin-heading {
+        color: #142D4E;
+        font-family: Georgia, serif;
+        font-weight: bold;
+    }
+
+    .admin-subtitle {
+        color: #788394;
+    }
+
+    .admin-card {
+        background: white;
+        padding: 28px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        height: 100%;
+        transition: .3s;
+    }
+
+    .admin-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.09);
+    }
+
+    .admin-icon {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .admin-number {
+        font-size: 32px;
+        font-weight: bold;
+        color: #142D4E;
+    }
+
+    .admin-label {
+        color: #788394;
+        font-weight: 600;
+    }
+
+    .admin-action {
+        display: inline-block;
+        background: #142D4E;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    .admin-action:hover {
+        background: #C69B55;
+        color: white;
+    }
+
+    .admin-welcome {
+        background: #142D4E;
+        color: white;
+        padding: 35px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+    }
+
+    .admin-welcome h2 {
+        font-family: Georgia, serif;
+        font-weight: bold;
+    }
+</style>
+
+<div class="admin-page">
+    <div class="container">
+
+        <div class="admin-welcome">
+            <h2>Welcome to BookVerse Admin!</h2>
+            <p class="mb-0">
+                Manage your bookstore, books, categories
+                and customer orders from one place.
+            </p>
+        </div>
+
+        <h2 class="admin-heading">Dashboard Overview</h2>
+
+        <p class="admin-subtitle">
+            Here's your bookstore at a glance.
+        </p>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">📚</div>
+                    <div class="admin-number">@ViewBag.TotalBooks</div>
+                    <div class="admin-label">Total Books</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">📂</div>
+                    <div class="admin-number">@ViewBag.TotalCategories</div>
+                    <div class="admin-label">Total Categories</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">📦</div>
+                    <div class="admin-number">@ViewBag.TotalOrders</div>
+                    <div class="admin-label">Total Orders</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">👥</div>
+                    <div class="admin-number">@ViewBag.TotalCustomers</div>
+                    <div class="admin-label">Total Customers</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">⏳</div>
+                    <div class="admin-number">@ViewBag.PendingOrders</div>
+                    <div class="admin-label">Pending Orders</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">💰</div>
+                    <div class="admin-number">
+                        Rs. @(((decimal)ViewBag.TotalSales).ToString("N0"))
+                    </div>
+                    <div class="admin-label">Total Sales</div>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="admin-heading mb-4">
+            Manage Your Store
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">📖</div>
+                    <h5>Manage Books</h5>
+                    <p class="text-muted">
+                        Add, edit and delete books.
+                    </p>
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       class="admin-action">
+                        Manage Books →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">🗂️</div>
+                    <h5>Manage Categories</h5>
+                    <p class="text-muted">
+                        Organize your book categories.
+                    </p>
+                    <a asp-controller="Categories"
+                       asp-action="Index"
+                       class="admin-action">
+                        Manage Categories →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">🛒</div>
+                    <h5>Shopping Cart</h5>
+                    <p class="text-muted">
+                        Visit the shopping cart section.
+                    </p>
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="admin-action">
+                        View Cart →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="admin-card">
+                    <div class="admin-icon">📦</div>
+                    <h5>Manage Orders</h5>
+                    <p class="text-muted">
+                        View customer orders and update
+                        their delivery status.
+                    </p>
+                    <a asp-controller="AdminOrders"
+                       asp-action="Index"
+                       class="admin-action">
+                        Manage Orders →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-5">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="text-decoration-none">
+                ← Back to Website
+            </a>
+        </div>
+
+    </div>
+</div>

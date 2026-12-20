@@ -1,0 +1,382 @@
+﻿
+@model IEnumerable<BookVerse.Models.Book>
+
+@{
+    ViewData["Title"] = "Explore Books";
+}
+
+<style>
+    .books-page {
+        background: #f8f7f3;
+        min-height: 100vh;
+        padding: 55px 0;
+    }
+
+    .books-heading {
+        color: #142d4e;
+        font-family: Georgia, serif;
+        font-size: 42px;
+        font-weight: bold;
+    }
+
+    .books-subtitle {
+        color: #777;
+        margin-bottom: 35px;
+    }
+
+    .filter-box {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        margin-bottom: 35px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .filter-label {
+        color: #142d4e;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .filter-btn {
+        background: #142d4e;
+        color: white;
+        border: none;
+        padding: 11px 22px;
+        border-radius: 7px;
+        font-weight: bold;
+        width: 100%;
+    }
+
+    .filter-btn:hover {
+        background: #ad8950;
+        color: white;
+    }
+
+    .reset-btn {
+        display: block;
+        text-align: center;
+        background: #eee;
+        color: #142d4e;
+        padding: 11px 15px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .reset-btn:hover {
+        background: #ddd;
+        color: #142d4e;
+    }
+
+    .book-card {
+        background: white;
+        border-radius: 14px;
+        overflow: hidden;
+        height: 100%;
+        border: 1px solid #eee;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.09);
+    }
+
+    .book-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        background: #eee;
+    }
+
+    .book-info {
+        padding: 20px;
+    }
+
+    .book-title {
+        color: #142d4e;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .book-author {
+        color: #888;
+        font-size: 14px;
+    }
+
+    .book-price {
+        color: #ad8950;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .view-btn {
+        display: block;
+        text-align: center;
+        background: #142d4e;
+        color: white;
+        padding: 12px;
+        border-radius: 7px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .view-btn:hover {
+        background: #ad8950;
+        color: white;
+    }
+
+    .add-cart-btn {
+        width: 100%;
+        background: #ad8950;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 7px;
+        margin-top: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .add-cart-btn:hover {
+        background: #142d4e;
+    }
+
+    .admin-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .edit-btn, .delete-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 5px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .edit-btn {
+        background: #142d4e;
+        color: white;
+    }
+
+    .edit-btn:hover {
+        background: #ad8950;
+        color: white;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        background: #a71d2a;
+        color: white;
+    }
+
+    .admin-add-btn {
+        display: inline-block;
+        background: #ad8950;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    .admin-add-btn:hover {
+        background: #142d4e;
+        color: white;
+    }
+
+    .empty-books {
+        color: #777;
+        padding: 50px 0;
+    }
+</style>
+
+<div class="books-page">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h1 class="books-heading">Explore Our Collection</h1>
+
+            <p class="books-subtitle">
+                Discover stories, knowledge and inspiration.
+            </p>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Books"
+                   asp-action="Create"
+                   class="admin-add-btn">
+                    + Add New Book
+                </a>
+            }
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="filter-box">
+            <form asp-controller="Books" asp-action="Index" method="get">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-12 col-md-4">
+                        <label class="filter-label">Search Books</label>
+                        <input type="text"
+                               name="searchString"
+                               value="@ViewBag.SearchString"
+                               class="form-control"
+                               placeholder="Search by title or author..." />
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <label class="filter-label">Category</label>
+                        <select name="categoryId"
+                                class="form-select"
+                                asp-items="ViewBag.Categories">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <label class="filter-label">Sort Books</label>
+                        <select name="sortOrder" class="form-select">
+                            <option value="">Default Order</option>
+
+                            <option value="price_asc"
+                                    selected="@(ViewBag.SortOrder == "price_asc")">
+                                Price: Low to High
+                            </option>
+
+                            <option value="price_desc"
+                                    selected="@(ViewBag.SortOrder == "price_desc")">
+                                Price: High to Low
+                            </option>
+
+                            <option value="title"
+                                    selected="@(ViewBag.SortOrder == "title")">
+                                Name: A to Z
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-6 col-md-1">
+                        <button type="submit" class="filter-btn">
+                            Search
+                        </button>
+                    </div>
+
+                    <div class="col-6 col-md-1">
+                        <a asp-controller="Books"
+                           asp-action="Index"
+                           class="reset-btn">
+                            Reset
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Books Collection -->
+        <div class="row g-4">
+
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var book in Model)
+                {
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="book-card">
+
+                            <img src="@(string.IsNullOrEmpty(book.ImageUrl)
+                                ? "https://placehold.co/400x500?text=BookVerse"
+                                : book.ImageUrl)"
+                                 class="book-image"
+                                 alt="@book.Title" />
+
+                            <div class="book-info">
+
+                                <h5 class="book-title">
+                                    @book.Title
+                                </h5>
+
+                                <p class="book-author">
+                                    By @book.Author
+                                </p>
+
+                                <p class="book-price">
+                                    Rs. @book.Price
+                                </p>
+
+                                <a asp-controller="Books"
+                                   asp-action="Details"
+                                   asp-route-id="@book.Id"
+                                   class="view-btn">
+                                    View Details →
+                                </a>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Add"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="bookId"
+                                           value="@book.Id" />
+
+                                    <button type="submit"
+                                            class="add-cart-btn">
+                                        🛒 Add to Cart
+                                    </button>
+
+                                </form>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <div class="admin-actions">
+
+                                        <a asp-controller="Books"
+                                           asp-action="Edit"
+                                           asp-route-id="@book.Id"
+                                           class="edit-btn">
+                                            ✏️ Edit
+                                        </a>
+
+                                        <a asp-controller="Books"
+                                           asp-action="Delete"
+                                           asp-route-id="@book.Id"
+                                           class="delete-btn">
+                                            🗑️ Delete
+                                        </a>
+
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center empty-books">
+                    <h4>No books found.</h4>
+                    <p>Try changing your search or category filter.</p>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

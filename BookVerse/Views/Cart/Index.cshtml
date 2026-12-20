@@ -1,0 +1,374 @@
+﻿
+@model IEnumerable<BookVerse.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+
+    var items = Model?.ToList() ?? new List<BookVerse.Models.CartItem>();
+
+    decimal total = items.Sum(x =>
+        x.Book != null ? x.Book.Price * x.Quantity : 0);
+}
+
+<style>
+    .cart-page {
+        background: #f8f7f3;
+        min-height: 80vh;
+        padding: 55px 0;
+    }
+
+    .cart-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+    .cart-image {
+        width: 90px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .cart-title {
+        color: #172f50;
+        font-weight: 700;
+    }
+
+    .cart-total {
+        color: #172f50;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .cart-btn {
+        display: inline-block;
+        background: #172f50;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .cart-btn:hover {
+        background: #c69b55;
+        color: white;
+    }
+
+    .checkout-btn {
+        display: block;
+        width: 100%;
+        background: #172f50;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .checkout-btn:hover {
+        background: #c69b55;
+        color: white;
+    }
+
+    .remove-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 13px;
+        border-radius: 6px;
+    }
+
+    .quantity-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+    }
+
+    .quantity-btn {
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 6px;
+        background: #172f50;
+        color: white;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .quantity-btn:hover {
+        background: #c69b55;
+    }
+
+    .quantity-number {
+        min-width: 22px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .stock-text {
+        font-size: 12px;
+        color: #198754;
+        margin-top: 5px;
+    }
+
+    .stock-warning {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    @@media (max-width: 767px) {
+        .cart-card {
+            padding: 15px;
+        }
+
+        .cart-image {
+            width: 65px;
+            height: 90px;
+        }
+
+        .cart-card .row > div {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+<section class="cart-page">
+    <div class="container">
+
+        <h1 class="cart-title mb-2">My Shopping Cart</h1>
+
+        <p class="text-muted mb-4">
+            Review your selected books.
+        </p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (!items.Any())
+        {
+            <div class="cart-card text-center py-5">
+
+                <h3>Your cart is empty!</h3>
+
+                <p class="text-muted">
+                    Discover your next favorite book.
+                </p>
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   class="cart-btn">
+                    Explore Books
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="row">
+
+                <!-- CART ITEMS -->
+                <div class="col-lg-8">
+
+                    @foreach (var item in items)
+                    {
+                        <div class="cart-card">
+
+                            <div class="row align-items-center">
+
+                                <div class="col-3">
+
+                                    @if (!string.IsNullOrEmpty(item.Book?.ImageUrl))
+                                    {
+                                        <img src="@item.Book.ImageUrl"
+                                             class="cart-image"
+                                             alt="@item.Book.Title" />
+                                    }
+                                    else
+                                    {
+                                        <div class="cart-image d-flex align-items-center justify-content-center"
+                                             style="background:#f7f3eb;">
+                                            📚
+                                        </div>
+                                    }
+
+                                </div>
+
+                                <div class="col-4">
+
+                                    <h5 class="cart-title">
+                                        @item.Book?.Title
+                                    </h5>
+
+                                    <p class="text-muted mb-1">
+                                        By @item.Book?.Author
+                                    </p>
+
+                                    <strong>
+                                        Rs. @((item.Book?.Price ?? 0).ToString("N2"))
+                                    </strong>
+
+                                    @if (item.Book != null)
+                                    {
+                                        <div class="stock-text">
+                                            Available: @item.Book.StockQuantity
+                                        </div>
+
+                                        @if (item.Book.StockQuantity <= 0 ||
+                                             item.Quantity > item.Book.StockQuantity)
+                                        {
+                                            <div class="stock-warning">
+                                                Stock unavailable. Please update your cart.
+                                            </div>
+                                        }
+                                    }
+
+                                </div>
+
+                                <div class="col-3">
+
+                                    <div class="quantity-box">
+
+                                        <form asp-controller="Cart"
+                                              asp-action="Decrease"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Id" />
+
+                                            <button type="submit"
+                                                    class="quantity-btn">
+                                                −
+                                            </button>
+
+                                        </form>
+
+                                        <span class="quantity-number">
+                                            @item.Quantity
+                                        </span>
+
+                                        <form asp-controller="Cart"
+                                              asp-action="Increase"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Id" />
+
+                                            <button type="submit"
+                                                    class="quantity-btn"
+                                                    disabled="@(item.Book == null ||
+                                                        item.Quantity >= item.Book.StockQuantity ||
+                                                        item.Quantity >= 20)">
+                                                +
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-2">
+
+                                    <form asp-controller="Cart"
+                                          asp-action="Remove"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="remove-btn">
+                                            Remove
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <div class="col-lg-4">
+
+                    <div class="cart-card">
+
+                        <h4 class="cart-title">
+                            Order Summary
+                        </h4>
+
+                        <hr />
+
+                        <p>
+                            Total Items:
+                            <strong>
+                                @items.Sum(x => x.Quantity)
+                            </strong>
+                        </p>
+
+                        <p>Total Amount:</p>
+
+                        <div class="cart-total mb-4">
+                            Rs. @total.ToString("N2")
+                        </div>
+
+                        <a asp-controller="Checkout"
+                           asp-action="Index"
+                           class="checkout-btn">
+                            Proceed to Checkout →
+                        </a>
+
+                        <a asp-controller="Books"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary w-100 mt-3">
+                            Continue Shopping
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+</section>

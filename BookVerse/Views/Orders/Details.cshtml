@@ -1,0 +1,115 @@
+﻿@model BookVerse.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2 style="color:#142D4E; font-weight:bold;">
+            Order Details
+        </h2>
+        <p class="text-muted">
+            Complete information about your order.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm"
+         style="border-radius:15px;">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between flex-wrap">
+
+                <div>
+                    <h4 style="color:#142D4E;">
+                        Order #@Model.Id
+                    </h4>
+
+                    <p class="text-muted">
+                        @Model.OrderDate.ToString("dd MMMM yyyy")
+                    </p>
+                </div>
+
+                <div>
+                    <span class="badge bg-warning text-dark p-2">
+                        @Model.OrderStatus
+                    </span>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h5 style="color:#142D4E;">Customer Information</h5>
+
+            <p><strong>Name:</strong> @Model.CustomerName</p>
+            <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+            <p><strong>Delivery Address:</strong> @Model.DeliveryAddress</p>
+
+            <hr />
+
+            <h5 style="color:#142D4E;">Ordered Books</h5>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead style="background:#F7F3EB;">
+                        <tr>
+                            <th>Book Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+                                <td>@item.BookTitle</td>
+                                <td>Rs. @item.Price.ToString("N0")</td>
+                                <td>@item.Quantity</td>
+                                <td>
+                                    Rs. @((item.Price * item.Quantity).ToString("N0"))
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between flex-wrap">
+
+                <div>
+                    <p>
+                        <strong>Payment Method:</strong>
+                        @Model.PaymentMethod
+                    </p>
+                </div>
+
+                <h5 style="color:#142D4E; font-weight:bold;">
+                    Total: Rs. @Model.TotalAmount.ToString("N0")
+                </h5>
+
+            </div>
+
+            <div class="mt-4">
+                <a asp-controller="Orders"
+                   asp-action="Index"
+                   class="btn"
+                   style="background:#142D4E; color:white;">
+                    ← Back to My Orders
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

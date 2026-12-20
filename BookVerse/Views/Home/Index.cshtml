@@ -1,0 +1,395 @@
+﻿
+@using System.Linq
+@model List<BookVerse.Models.Book>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    :root {
+        --navy: #142D4E;
+        --gold: #C5A46D;
+        --cream: #F7F3EB;
+        --dark: #252525;
+    }
+
+    body { background: #fff; color: var(--dark); }
+
+    .hero {
+        background: var(--cream);
+        padding: 75px 7%;
+        min-height: 490px;
+        display: flex;
+        align-items: center;
+        border-radius: 0 0 25px 25px;
+    }
+
+    .hero-content { max-width: 590px; }
+
+    .hero-tag {
+        color: #A17C43;
+        font-weight: 700;
+        letter-spacing: 3px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        color: var(--navy);
+        font-family: Georgia, serif;
+        font-size: clamp(42px, 5vw, 65px);
+        line-height: 1.15;
+        margin: 22px 0;
+    }
+
+    .hero p { color: #666; font-size: 17px; line-height: 1.8; }
+
+    .main-btn {
+        display: inline-block;
+        background: var(--navy);
+        color: white;
+        text-decoration: none;
+        padding: 15px 32px;
+        border-radius: 5px;
+        margin-top: 20px;
+        transition: .3s;
+    }
+
+    .main-btn:hover { background: var(--gold); color: white; }
+
+    .hero-image {
+        width: 100%;
+        max-width: 440px;
+        height: 360px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 15px 15px 0 var(--gold);
+    }
+
+    .section-area { padding: 75px 7%; }
+
+    .section-title {
+        color: var(--navy);
+        font-family: Georgia, serif;
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .section-subtitle { color: #777; margin-top: 10px; }
+
+    .category-card {
+        background: var(--cream);
+        padding: 35px 15px;
+        border-radius: 10px;
+        text-align: center;
+        height: 100%;
+        transition: .3s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 25px #00000012;
+    }
+
+    .category-icon { font-size: 38px; margin-bottom: 15px; }
+
+    .category-card h5 { color: var(--navy); font-weight: bold; }
+
+    .book-card {
+        border: 1px solid #eee;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 100%;
+        transition: .3s;
+        background: white;
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px #00000012;
+    }
+
+    .book-cover {
+        height: 230px;
+        width: 100%;
+        object-fit: cover;
+        background: var(--cream);
+    }
+
+    .book-info { padding: 20px; }
+
+    .book-info h5 {
+        color: var(--navy);
+        font-family: Georgia, serif;
+        font-weight: bold;
+        min-height: 45px;
+    }
+
+    .book-price {
+        color: #A17C43;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .book-action {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 9px;
+    }
+
+    .details-btn {
+        color: var(--navy);
+        border: 1px solid var(--navy);
+        background: white;
+    }
+
+    .details-btn:hover { background: var(--cream); color: var(--navy); }
+
+    .add-cart-btn {
+        background: var(--navy);
+        color: white;
+        border: none;
+    }
+
+    .add-cart-btn:hover { background: var(--gold); color: white; }
+
+    .features {
+        background: var(--navy);
+        color: white;
+        padding: 65px 7%;
+    }
+
+    .feature-item { text-align: center; padding: 20px; }
+    .feature-icon { font-size: 35px; margin-bottom: 15px; }
+    .feature-item p { color: #d3dbe4; }
+
+    .newsletter {
+        background: var(--cream);
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .newsletter h2 {
+        color: var(--navy);
+        font-family: Georgia, serif;
+    }
+
+    @@media(max-width: 768px) {
+        .hero { padding: 50px 7%; text-align: center; }
+        .hero-image { margin-top: 35px; height: 280px; }
+        .section-area { padding: 50px 6%; }
+        .section-title { font-size: 29px; }
+        .book-info { padding: 12px; }
+        .book-info h5 { font-size: 16px; }
+    }
+</style>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container-fluid">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <span class="hero-tag">WELCOME TO BOOKVERSE</span>
+                    <h1>Every Book Opens a New World.</h1>
+                    <p>
+                        Discover inspiring stories, timeless classics
+                        and unforgettable adventures. Your next
+                        favorite book is waiting for you.
+                    </p>
+                    <a href="#featured" class="main-btn">
+                        Explore Books →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                     class="hero-image"
+                     alt="Beautiful library and books" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section-area" id="categories">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Explore Categories</h2>
+        <p class="section-subtitle">Find the perfect book for every mood.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h5>Fiction</h5>
+                <p>Discover new worlds</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <div class="category-icon">💡</div>
+                <h5>Self Development</h5>
+                <p>Grow every day</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <div class="category-icon">🔬</div>
+                <h5>Science</h5>
+                <p>Explore knowledge</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="category-card">
+                <div class="category-icon">💰</div>
+                <h5>Business & Finance</h5>
+                <p>Learn and grow</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED BOOKS -->
+<section class="section-area" id="featured" style="background:#FAFAF8;">
+
+    <div class="text-center mb-5">
+        <h2 class="section-title">Featured Books</h2>
+        <p class="section-subtitle">Discover your next favorite read.</p>
+    </div>
+
+    <div class="row g-4">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var book in Model)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="book-card">
+
+                        <a asp-controller="Books"
+                           asp-action="Details"
+                           asp-route-id="@book.Id">
+                            @if (!string.IsNullOrEmpty(book.ImageUrl))
+                            {
+                                <img src="@book.ImageUrl"
+                                     class="book-cover"
+                                     alt="@book.Title" />
+                            }
+                            else
+                            {
+                                <div class="book-cover d-flex align-items-center justify-content-center">
+                                    <span style="font-size:50px;">📚</span>
+                                </div>
+                            }
+                        </a>
+
+                        <div class="book-info">
+                            <h5>@book.Title</h5>
+
+                            <p class="text-muted">By @book.Author</p>
+
+                            <div class="book-price">
+                                Rs. @book.Price.ToString("N2")
+                            </div>
+
+                            <p class="small text-muted mt-2">
+                                @(book.Category?.Name ?? "General")
+                            </p>
+
+                            <a asp-controller="Books"
+                               asp-action="Details"
+                               asp-route-id="@book.Id"
+                               class="book-action details-btn">
+                                View Details
+                            </a>
+
+                            <form asp-controller="Cart"
+                                  asp-action="Add"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="bookId"
+                                       value="@book.Id" />
+
+                                <button type="submit"
+                                        class="book-action add-cart-btn">
+                                    🛒 Add to Cart
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <h5>No books available yet.</h5>
+                <p class="text-muted">Please add books to your collection.</p>
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- WHY BOOKVERSE -->
+<section class="features">
+    <div class="text-center mb-4">
+        <h2 class="text-white" style="font-family:Georgia,serif;">
+            Why Choose BookVerse?
+        </h2>
+        <p style="color:#d3dbe4;">More than books. A world of possibilities.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-item">
+                <div class="feature-icon">📖</div>
+                <h5>Wide Collection</h5>
+                <p>Explore books across multiple genres.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <div class="feature-icon">⭐</div>
+                <h5>Quality Reads</h5>
+                <p>Find books worth your time.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <div class="feature-icon">💻</div>
+                <h5>Easy Experience</h5>
+                <p>Discover books with a simple interface.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <div class="container">
+        <h2>Stay Connected With BookVerse</h2>
+        <p class="text-muted mt-3">
+            Discover new reads and explore the world of books.
+        </p>
+        <a href="#featured" class="main-btn">
+            Discover Your Next Read
+        </a>
+    </div>
+</section>

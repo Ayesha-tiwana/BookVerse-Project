@@ -1,0 +1,116 @@
+﻿@model IEnumerable<BookVerse.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 style="color:#142D4E; font-weight:bold;">
+            My Orders
+        </h2>
+        <p style="color:#777;">
+            View and track all your BookVerse orders.
+        </p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center p-5"
+             style="background:#F7F3EB; border-radius:15px;">
+
+            <h4 style="color:#142D4E;">No Orders Yet</h4>
+
+            <p>You haven't placed any orders yet.</p>
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="btn mt-3"
+               style="background:#142D4E; color:white;">
+                Explore Books
+            </a>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card mb-4 border-0 shadow-sm"
+                 style="border-radius:15px;">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between flex-wrap mb-3">
+
+                        <div>
+                            <h5 style="color:#142D4E; font-weight:bold;">
+                                Order #@order.Id
+                            </h5>
+
+                            <small class="text-muted">
+                                Ordered on:
+                                @order.OrderDate.ToString("dd MMM yyyy")
+                            </small>
+                        </div>
+
+                        <div>
+                            <span class="badge bg-warning text-dark p-2">
+                                @order.OrderStatus
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <h6 style="color:#142D4E;">Ordered Books</h6>
+
+                    @foreach (var item in order.OrderItems)
+                    {
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>
+                                @item.BookTitle
+                                <small class="text-muted">
+                                    (Qty: @item.Quantity)
+                                </small>
+                            </span>
+
+                            <span>
+                                Rs. @((item.Price * item.Quantity).ToString("N0"))
+                            </span>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                        <div>
+                            <strong style="color:#142D4E;">
+                                Total: Rs. @order.TotalAmount.ToString("N0")
+                            </strong>
+
+                            <div>
+                                <small class="text-muted">
+                                    Payment: @order.PaymentMethod
+                                </small>
+                            </div>
+                        </div>
+
+                        <a asp-controller="Orders"
+                           asp-action="Details"
+                           asp-route-id="@order.Id"
+                           class="btn mt-2"
+                           style="background:#142D4E; color:white;">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

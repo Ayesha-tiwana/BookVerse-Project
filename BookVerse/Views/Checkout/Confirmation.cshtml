@@ -1,0 +1,250 @@
+﻿
+@model BookVerse.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<style>
+    .confirmation-page {
+        background: #f8f7f3;
+        min-height: 85vh;
+        padding: 65px 0;
+    }
+
+    .confirmation-card {
+        background: white;
+        max-width: 850px;
+        margin: auto;
+        padding: 45px;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    }
+
+    .success-icon {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: #e8f5e9;
+        color: #25834b;
+        font-size: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+    .confirmation-title {
+        color: #142d4e;
+        font-family: Georgia, serif;
+        font-weight: bold;
+    }
+
+    .order-info {
+        background: #f8f7f3;
+        border-radius: 10px;
+        padding: 22px;
+        margin-top: 30px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid #e8e4dc;
+    }
+
+    .info-label {
+        color: #777;
+    }
+
+    .info-value {
+        color: #142d4e;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .book-row {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .total-amount {
+        color: #a17c43;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .cod-box {
+        background: #f7f3eb;
+        padding: 18px;
+        border-radius: 9px;
+        margin-top: 25px;
+        color: #142d4e;
+    }
+
+    .home-btn {
+        display: inline-block;
+        background: #142d4e;
+        color: white;
+        padding: 14px 30px;
+        border-radius: 7px;
+        text-decoration: none;
+        margin-top: 25px;
+        font-weight: 600;
+    }
+
+    .home-btn:hover {
+        background: #b9955d;
+        color: white;
+    }
+
+    @@media(max-width:576px) {
+        .confirmation-card {
+            padding: 25px 18px;
+        }
+
+        .info-row {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-value {
+            text-align: left;
+        }
+    }
+</style>
+
+<section class="confirmation-page">
+    <div class="container">
+
+        <div class="confirmation-card">
+
+            <div class="text-center">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <h1 class="confirmation-title">
+                    Thank You for Your Order!
+                </h1>
+
+                <p class="text-muted mt-3">
+                    Your order has been successfully placed.
+                    We appreciate your shopping with BookVerse.
+                </p>
+
+                <span class="badge bg-success px-3 py-2 mt-2">
+                    Order Placed Successfully
+                </span>
+
+            </div>
+
+            <div class="order-info">
+
+                <h4 class="confirmation-title mb-3">
+                    Order Information
+                </h4>
+
+                <div class="info-row">
+                    <span class="info-label">Order Number</span>
+                    <span class="info-value">#@Model.Id</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Order Date</span>
+                    <span class="info-value">
+                        @Model.OrderDate.ToString("dd MMM yyyy")
+                    </span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Customer Name</span>
+                    <span class="info-value">@Model.CustomerName</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Phone Number</span>
+                    <span class="info-value">@Model.PhoneNumber</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Delivery Address</span>
+                    <span class="info-value">@Model.DeliveryAddress</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Order Status</span>
+                    <span class="info-value">@Model.OrderStatus</span>
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <h4 class="confirmation-title mb-3">
+                    Ordered Books
+                </h4>
+
+                @foreach (var item in Model.OrderItems)
+                {
+                    <div class="book-row d-flex justify-content-between gap-3">
+
+                        <div>
+                            <strong>@item.BookTitle</strong>
+
+                            <p class="text-muted small mb-0">
+                                Quantity: @item.Quantity
+                            </p>
+                        </div>
+
+                        <strong>
+                            Rs. @((item.Price * item.Quantity).ToString("N2"))
+                        </strong>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+
+                <h5 class="confirmation-title mb-0">
+                    Total Amount
+                </h5>
+
+                <div class="total-amount">
+                    Rs. @Model.TotalAmount.ToString("N2")
+                </div>
+
+            </div>
+
+            <div class="cod-box">
+
+                <h5 class="fw-bold mb-2">
+                    Cash on Delivery
+                </h5>
+
+                <p class="mb-0">
+                    Please pay the total amount in cash when your
+                    books are delivered to your doorstep.
+                </p>
+
+            </div>
+
+            <div class="text-center">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="home-btn">
+                    Continue Shopping →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

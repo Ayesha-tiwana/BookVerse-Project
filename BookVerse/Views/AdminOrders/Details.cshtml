@@ -1,0 +1,211 @@
+﻿
+@model BookVerse.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+        <div>
+            <h2 style="color:#142D4E; font-weight:bold;">
+                Order #@Model.Id
+            </h2>
+            <p class="text-muted">
+                Complete customer order information
+            </p>
+        </div>
+
+        <a asp-controller="AdminOrders"
+           asp-action="Index"
+           class="btn"
+           style="background:#142D4E; color:white;">
+            ← Back to Orders
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm"
+                 style="border-radius:15px;">
+
+                <div class="card-body p-4">
+
+                    <h5 style="color:#142D4E;">
+                        Customer Information
+                    </h5>
+
+                    <hr />
+
+                    <p>
+                        <strong>Customer Name:</strong>
+                        @Model.CustomerName
+                    </p>
+
+                    <p>
+                        <strong>Phone Number:</strong>
+                        @Model.PhoneNumber
+                    </p>
+
+                    <p>
+                        <strong>Delivery Address:</strong>
+                        @Model.DeliveryAddress
+                    </p>
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        @Model.OrderDate.ToString("dd MMMM yyyy")
+                    </p>
+
+                    <p>
+                        <strong>Payment Method:</strong>
+                        @Model.PaymentMethod
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-4"
+                 style="border-radius:15px;">
+
+                <div class="card-body p-4">
+
+                    <h5 style="color:#142D4E;">
+                        Ordered Books
+                    </h5>
+
+                    <hr />
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead style="background:#F7F3EB;">
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var item in Model.OrderItems)
+                                {
+                                    <tr>
+                                        <td>@item.BookTitle</td>
+
+                                        <td>
+                                            Rs. @item.Price.ToString("N0")
+                                        </td>
+
+                                        <td>@item.Quantity</td>
+
+                                        <td>
+                                            Rs. @((item.Price * item.Quantity).ToString("N0"))
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <hr />
+
+                    <h5 class="text-end"
+                        style="color:#142D4E;">
+                        Total Amount:
+                        Rs. @Model.TotalAmount.ToString("N0")
+                    </h5>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm"
+                 style="border-radius:15px;">
+
+                <div class="card-body p-4">
+
+                    <h5 style="color:#142D4E;">
+                        Update Order Status
+                    </h5>
+
+                    <hr />
+
+                    <p>
+                        <strong>Current Status:</strong>
+                        @Model.OrderStatus
+                    </p>
+
+                    <form asp-controller="AdminOrders"
+                          asp-action="UpdateStatus"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <label class="form-label">
+                            Select New Status
+                        </label>
+
+                        <select name="status"
+                                class="form-select mb-3"
+                                required>
+
+                            <option value="Pending"
+                                    selected="@(Model.OrderStatus == "Pending")">
+                                Pending
+                            </option>
+
+                            <option value="Processing"
+                                    selected="@(Model.OrderStatus == "Processing")">
+                                Processing
+                            </option>
+
+                            <option value="Shipped"
+                                    selected="@(Model.OrderStatus == "Shipped")">
+                                Shipped
+                            </option>
+
+                            <option value="Delivered"
+                                    selected="@(Model.OrderStatus == "Delivered")">
+                                Delivered
+                            </option>
+
+                            <option value="Cancelled"
+                                    selected="@(Model.OrderStatus == "Cancelled")">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                        <button type="submit"
+                                class="btn w-100"
+                                style="background:#142D4E; color:white;">
+                            Update Order Status
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

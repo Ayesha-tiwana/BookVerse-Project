@@ -1,0 +1,63 @@
+﻿@model BookVerse.Models.Category
+
+@{
+    ViewData["Title"] = "Add New Category";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0 p-4">
+                <h2 class="mb-4" style="color:#142d4e;">
+                    Add New Category
+                </h2>
+
+                <form asp-controller="Categories"
+                      asp-action="Create"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name"
+                               class="form-label">Category Name</label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Enter category name" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description"
+                               class="form-label">Description</label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Enter category description"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger"></span>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Category
+                    </button>
+
+                    <a asp-controller="Categories"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

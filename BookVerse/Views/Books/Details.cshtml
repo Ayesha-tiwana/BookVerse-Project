@@ -1,0 +1,488 @@
+﻿
+@model BookVerse.Models.Book
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<style>
+    :root {
+        --bv-navy: #142D4E;
+        --bv-gold: #B9955D;
+        --bv-cream: #F7F4ED;
+        --bv-text: #344256;
+    }
+
+    .product-page {
+        background: #F8F7F3;
+        padding: 55px 0 75px;
+        min-height: 80vh;
+    }
+
+    .breadcrumb-area {
+        font-size: 14px;
+        margin-bottom: 25px;
+        color: #888;
+    }
+
+    .breadcrumb-area a {
+        color: var(--bv-navy);
+        text-decoration: none;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 42px;
+        box-shadow: 0 12px 40px rgba(20,45,78,.07);
+    }
+
+    .product-image-area {
+        background: var(--bv-cream);
+        border-radius: 16px;
+        padding: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 500px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .product-image {
+        width: 100%;
+        max-width: 340px;
+        height: 440px;
+        object-fit: contain;
+        border-radius: 7px;
+        filter: drop-shadow(8px 12px 10px rgba(0,0,0,.16));
+        transition: transform .4s ease;
+    }
+
+    .product-image:hover {
+        transform: scale(1.04);
+    }
+
+    .collection-label {
+        color: var(--bv-gold);
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .product-title {
+        color: var(--bv-navy);
+        font-family: Georgia, serif;
+        font-size: clamp(30px, 4vw, 43px);
+        line-height: 1.2;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .product-author {
+        color: #858585;
+        font-size: 16px;
+    }
+
+    .author-name {
+        color: var(--bv-navy);
+        font-weight: 600;
+    }
+
+    .product-price {
+        color: var(--bv-gold);
+        font-size: 34px;
+        font-weight: 800;
+        margin: 27px 0 8px;
+    }
+
+    .price-note {
+        color: #999;
+        font-size: 12px;
+    }
+
+    .product-divider {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 25px 0;
+    }
+
+    .info-heading {
+        color: var(--bv-navy);
+        font-family: Georgia, serif;
+        font-size: 21px;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .product-description {
+        color: #69717D;
+        line-height: 1.9;
+        font-size: 15px;
+    }
+
+    .category-badge {
+        display: inline-block;
+        background: #F4EFE5;
+        color: var(--bv-navy);
+        padding: 9px 17px;
+        border-radius: 25px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .product-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .meta-item {
+        background: #FAFAF8;
+        border: 1px solid #eee;
+        border-radius: 9px;
+        padding: 12px 15px;
+        color: #687386;
+        font-size: 13px;
+    }
+
+    .meta-item strong {
+        color: var(--bv-navy);
+        display: block;
+        margin-top: 4px;
+    }
+
+    .purchase-heading {
+        color: var(--bv-navy);
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+
+    .purchase-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin: 22px 0;
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        border: 1px solid #DEDCD5;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 48px;
+        background: white;
+    }
+
+    .quantity-control button {
+        border: none;
+        background: #F7F4ED;
+        color: var(--bv-navy);
+        width: 42px;
+        height: 48px;
+        font-size: 21px;
+        font-weight: bold;
+    }
+
+    .quantity-control button:hover {
+        background: #E9E0D0;
+    }
+
+    .quantity-control input {
+        width: 48px;
+        height: 48px;
+        text-align: center;
+        border: none;
+        outline: none;
+        font-weight: 700;
+        color: var(--bv-navy);
+    }
+
+    .add-cart-button {
+        background: var(--bv-navy);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 15px 30px;
+        font-size: 15px;
+        font-weight: 700;
+        min-height: 49px;
+        transition: .3s;
+    }
+
+    .add-cart-button:hover {
+        background: var(--bv-gold);
+        transform: translateY(-2px);
+    }
+
+    .shopping-benefits {
+        background: #FAF9F6;
+        border: 1px solid #F0EDE6;
+        border-radius: 12px;
+        padding: 17px;
+        margin-top: 25px;
+    }
+
+    .benefit-item {
+        color: #566274;
+        font-size: 13px;
+        padding: 7px 0;
+    }
+
+    .benefit-item span {
+        color: var(--bv-gold);
+        margin-right: 8px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 25px;
+        color: var(--bv-navy);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .back-link:hover {
+        color: var(--bv-gold);
+    }
+
+    @@media(max-width: 767px) {
+        .product-page {
+            padding: 30px 0 45px;
+        }
+
+        .product-card {
+            padding: 18px;
+            border-radius: 14px;
+        }
+
+        .product-image-area {
+            min-height: 350px;
+            padding: 20px;
+        }
+
+        .product-image {
+            height: 310px;
+        }
+
+        .product-information {
+            padding-top: 25px;
+        }
+
+        .purchase-row {
+            align-items: stretch;
+        }
+
+        .add-cart-button {
+            width: 100%;
+        }
+    }
+</style>
+
+<section class="product-page">
+    <div class="container">
+
+        <div class="breadcrumb-area">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span> / </span>
+            <a asp-controller="Books" asp-action="Index">Books</a>
+            <span> / </span>
+            <span>@Model.Title</span>
+        </div>
+
+        <div class="product-card">
+
+            <div class="row g-5 align-items-center">
+
+                <!-- BOOK IMAGE -->
+                <div class="col-lg-5">
+
+                    <div class="product-image-area">
+
+                        <img src="@(string.IsNullOrEmpty(Model.ImageUrl)
+                            ? "https://placehold.co/400x500/f0ede5/142d4e?text=BookVerse"
+                            : Model.ImageUrl)"
+                             class="product-image"
+                             alt="@Model.Title" />
+
+                    </div>
+
+                </div>
+
+                <!-- PRODUCT INFORMATION -->
+                <div class="col-lg-7 product-information">
+
+                    <div class="collection-label">
+                        BOOKVERSE EXCLUSIVE COLLECTION
+                    </div>
+
+                    <h1 class="product-title">
+                        @Model.Title
+                    </h1>
+
+                    <p class="product-author">
+                        Written by
+                        <span class="author-name">@Model.Author</span>
+                    </p>
+
+                    <div class="product-price">
+                        Rs. @Model.Price.ToString("N2")
+                    </div>
+
+                    <div class="price-note">
+                        Inclusive of listed book price
+                    </div>
+
+                    <hr class="product-divider" />
+
+                    <h4 class="info-heading">
+                        About This Book
+                    </h4>
+
+                    <p class="product-description">
+                        @Model.Description
+                    </p>
+
+                    <div class="mt-4">
+                        <span class="purchase-heading me-2">
+                            Category:
+                        </span>
+
+                        <span class="category-badge">
+                            @(Model.Category?.Name ?? "General")
+                        </span>
+                    </div>
+
+                    <div class="product-meta">
+
+                        <div class="meta-item">
+                            Book Author
+                            <strong>@Model.Author</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            Payment Method
+                            <strong>Cash on Delivery</strong>
+                        </div>
+
+                    </div>
+
+                    <hr class="product-divider" />
+
+                    <!-- QUANTITY AND ADD TO CART -->
+                    <form asp-controller="Cart"
+                          asp-action="Add"
+                          method="post"
+                          id="productCartForm">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="bookId"
+                               value="@Model.Id" />
+
+                        <div class="purchase-heading">
+                            Select Quantity
+                        </div>
+
+                        <div class="purchase-row">
+
+                            <div class="quantity-control">
+
+                                <button type="button"
+                                        id="decreaseQuantity"
+                                        aria-label="Decrease quantity">
+                                    −
+                                </button>
+
+                                <input type="number"
+                                       id="productQuantity"
+                                       name="quantity"
+                                       value="1"
+                                       min="1"
+                                       max="20"
+                                       readonly />
+
+                                <button type="button"
+                                        id="increaseQuantity"
+                                        aria-label="Increase quantity">
+                                    +
+                                </button>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="add-cart-button">
+                                🛒 Add to Cart
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- BENEFITS -->
+                    <div class="shopping-benefits">
+
+                        <div class="benefit-item">
+                            <span>✓</span>
+                            Cash on Delivery Available
+                        </div>
+
+                        <div class="benefit-item">
+                            <span>✓</span>
+                            Easy and Convenient Ordering
+                        </div>
+
+                        <div class="benefit-item">
+                            <span>✓</span>
+                            Explore More Books at BookVerse
+                        </div>
+
+                    </div>
+
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       class="back-link">
+                        ← Continue Exploring Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const quantityInput = document.getElementById("productQuantity");
+        const increaseButton = document.getElementById("increaseQuantity");
+        const decreaseButton = document.getElementById("decreaseQuantity");
+
+        increaseButton.addEventListener("click", function () {
+            let quantity = parseInt(quantityInput.value) || 1;
+
+            if (quantity < 20) {
+                quantityInput.value = quantity + 1;
+            }
+        });
+
+        decreaseButton.addEventListener("click", function () {
+            let quantity = parseInt(quantityInput.value) || 1;
+
+            if (quantity > 1) {
+                quantityInput.value = quantity - 1;
+            }
+        });
+
+    });
+</script>
