@@ -32,10 +32,16 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-// Create Roles and Assign Admin
+// Apply Database Migrations and Create Roles
 using (var scope = app.Services.CreateScope())
 {
     var serviceProvider = scope.ServiceProvider;
+
+    var dbContext = serviceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    // Wait for database migrations to complete
+    await dbContext.Database.MigrateAsync();
 
     var roleManager = serviceProvider
         .GetRequiredService<RoleManager<IdentityRole>>();
@@ -56,7 +62,11 @@ using (var scope = app.Services.CreateScope())
 
             if (!roleResult.Succeeded)
             {
-                throw new Exception("Role creation failed.");
+                throw new Exception(
+                    "Role creation failed: " +
+                    string.Join(", ",
+                        roleResult.Errors.Select(e => e.Description))
+                );
             }
         }
     }
