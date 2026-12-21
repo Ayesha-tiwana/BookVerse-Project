@@ -21,8 +21,8 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore BookVerse/BookVerse.csproj
+       run: dotnet restore BookVerse.csproj
 
       - name: Build project
-        run: dotnet build BookVerse/BookVerse.csproj --no-restore --configuration Release
+       run: dotnet build BookVerse.csproj --no-restore --configuration Release
 
